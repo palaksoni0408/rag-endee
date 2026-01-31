@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - USE_ENDEE=false
+      - ENDEE_HOST=http://endee:8080
+    volumes:
+      - .:/app:cached
+    restart: unless-stopped
+
+# Example placeholder for an Endee service. Replace with your Endee deployment.
+# endee:
+#   image: endeeai/endee:latest
+#   ports:
+#     - "8080:8080"
